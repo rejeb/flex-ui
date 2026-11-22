@@ -1,0 +1,43 @@
+/*
+ * Copyright 2026 rbenrejeb
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package io.github.rejeb.flexui.core.apps
+
+import io.github.rejeb.flexui.core.home.SizeClass
+import io.github.rejeb.flexui.core.settings.AppKey
+
+/** An app the bottom row holds: the phone's default app for it (whichever maker made it). */
+enum class BottomRowApp { PHONE, MESSAGES, BROWSER, CONTACTS, MAIL, CAMERA }
+
+/**
+ * The bottom row is fixed, nothing in it can be changed: phone, messages, browser and camera on phones; phone,
+ * messages, browser, contacts, mail and camera on large screens (tablets, open foldables). Its apps stay off the pages.
+ */
+object BottomRow {
+    private val PHONE = listOf(BottomRowApp.PHONE, BottomRowApp.MESSAGES, BottomRowApp.BROWSER, BottomRowApp.CAMERA)
+    private val LARGE = listOf(BottomRowApp.PHONE, BottomRowApp.MESSAGES, BottomRowApp.BROWSER, BottomRowApp.CONTACTS, BottomRowApp.MAIL, BottomRowApp.CAMERA)
+
+    fun apps(size: SizeClass): List<BottomRowApp> = when (size) {
+        SizeClass.PHONE -> PHONE
+        SizeClass.LARGE -> LARGE
+    }
+
+    /**
+     * The row on [size], from the apps [found] on the phone: in the row's order, without the ones the phone lacks,
+     * and an app found for two (a phone app that is also the contacts) once, in its first place.
+     */
+    fun keys(size: SizeClass, found: Map<BottomRowApp, AppKey>): List<AppKey> = apps(size).mapNotNull(found::get).distinct()
+}

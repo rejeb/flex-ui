@@ -1,9 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright 2026 rbenrejeb
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
           xmlns:tools="http://schemas.android.com/tools"
 >
 
+    <!-- Android 11+ shows an app only the apps it declares interest in: Flex UI needs every launchable one. -->
+    <!-- Uninstall in the popup: Android asks the user to confirm. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
+    <!-- Panel: brightness and auto-rotate ("Modify system settings", granted by the user in Android's settings). -->
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions"/>
+    <!-- Panel: Do Not Disturb (granted by the user in Android's settings), and whether Wi-Fi is on. -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
+    <!-- Panel: the Auto-sync tile reads and switches Android's account sync (install-time, no prompt). -->
+    <uses-permission android:name="android.permission.READ_SYNC_SETTINGS"/>
+    <uses-permission android:name="android.permission.WRITE_SYNC_SETTINGS"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <!-- Panel: whether Bluetooth is on. Android 10–11 need this install-time permission to read it; 12+ need none. -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30"/>
+    <!-- The permission above would make Play hide Flex UI on phones and tablets without Bluetooth. -->
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false"/>
+    <!-- Panel: the next event (asked for from its section). -->
+    <uses-permission android:name="android.permission.READ_CALENDAR"/>
+    <!-- The info line under the clock: Wi-Fi / mobile / offline. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <!-- Setup: the "needs a fix" notification (Android 13+ asks the user; asked in the walkthrough's last step). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Setup: check the permissions again after a restart (OS updates always restart). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+
+    <queries>
+        <!-- No assistant: whether the Gemini app is installed and enabled. -->
+        <package android:name="com.google.android.apps.bard"/>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+        <!-- The bottom row: the phone's default phone, messages, browser, contacts, mail and camera apps. -->
+        <intent>
+            <action android:name="android.intent.action.DIAL"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="smsto"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.APP_CONTACTS"/>
+        </intent>
+        <intent>
+            <action android:name="android.media.action.STILL_IMAGE_CAMERA"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
+        </intent>
+    </queries>
+
     <application
+            android:name=".FlexApplication"
             android:allowBackup="true"
             android:fullBackupContent="@xml/backup_rules"
             android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,6 +89,101 @@
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:supportsRtl="true"
-            android:theme="@style/Theme.FlexUI"/>
+            android:theme="@style/Theme.FlexUI">
+
+        <!-- The home screen. Its own task (empty affinity), kept by Android; it handles rotation, folding and
+             resizing itself so it re-lays out without restarting. -->
+        <activity
+                android:name=".home.HomeActivity"
+                android:exported="true"
+                android:launchMode="singleTask"
+                android:stateNotNeeded="true"
+                android:clearTaskOnLaunch="true"
+                android:taskAffinity=""
+                android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|keyboard|keyboardHidden|navigation"
+                android:theme="@style/Theme.FlexUI.Home">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <!-- Where Pixel's Wallpaper & style finds the home app's preview (Launcher3's contract). -->
+            <meta-data android:name="com.android.launcher3.grid.control" android:value="${applicationId}.grid_control"/>
+        </activity>
+
+        <!-- The home preview for the phone's wallpaper settings: answers only callers holding BIND_WALLPAPER. -->
+        <provider
+            android:name=".preview.HomePreviewProvider"
+            android:authorities="${applicationId}.grid_control"
+            android:exported="true"
+            tools:ignore="ExportedContentProvider"/>
+
+        <!-- The "Flex UI" icon in the app list (label from the application): Flex UI's settings. -->
+        <activity
+                android:name=".settings.SettingsActivity"
+                android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- Big Board's grid as the phone's wallpaper: one background for home, app switcher and lock screen. -->
+        <!-- Setup: the permission check after a restart and after a Flex UI update. -->
+        <receiver
+                android:name=".setup.SetupCheckReceiver"
+                android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".wallpaper.BoardWallpaperService"
+            android:exported="true"
+            android:label="@string/wallpaper_board_label"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/board_wallpaper" />
+        </service>
+
+        <!-- Ink's paper, set the same way. -->
+        <service
+            android:name=".wallpaper.InkWallpaperService"
+            android:exported="true"
+            android:label="@string/wallpaper_ink_label"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/ink_wallpaper" />
+        </service>
+
+        <!-- Optional ("Open from any app"): a strip over the status bar; a swipe down opens Flex UI's panel over the app. -->
+        <service
+            android:name=".panel.everywhere.PanelAccessibilityService"
+            android:exported="true"
+            android:label="@string/panel_everywhere_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/panel_accessibility" />
+        </service>
+
+        <!-- Reads notifications for badges and cards while the user grants notification access. -->
+        <service
+            android:name=".notify.FlexNotificationListener"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
 
 </manifest>

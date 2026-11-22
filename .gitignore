@@ -31,8 +31,7 @@ bin/
 /nbbuild/
 /dist/
 /nbdist/
-/.nb-gradle/
-
+/.nb-
 ### VS Code ###
 .vscode/
 
@@ -40,10 +39,14 @@ bin/
 .DS_Store
 .intellijPlatform/
 /.run/
-gradle/
 .claude/
-CLAUDE.md
-jflex-1.9.2.jar
 .remember
 docs
+/.superpowers
 
+### Android ###
+local.properties
+# Play upload key and its passwords
+keystore.properties
+*.jks
+*.keystore

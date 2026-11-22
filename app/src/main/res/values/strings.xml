@@ -1,3 +1,474 @@
+<!--
+  Copyright 2026 rbenrejeb
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
 <resources>
     <string name="app_name">Flex UI</string>
+    <string name="settings_title">Flex UI settings</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_close">Close settings</string>
+    <string name="set_as_home_title">Set Flex UI as your home app</string>
+    <string name="set_as_home_body">Android shows Flex UI when you press Home once it is your home app.</string>
+    <string name="screen_home">Home screen</string>
+    <string name="screen_panel">Pull-down panel</string>
+    <string name="screen_notifications">Notifications</string>
+    <string name="screen_privacy">Privacy</string>
+    <string name="screen_theme">Theme</string>
+    <string name="screen_about">About</string>
+    <string name="home_search">Search apps</string>
+    <string name="home_page">Page %1$d</string>
+    <string name="search_none">No apps match</string>
+    <string name="panel_close">Close the panel</string>
+
+    <!-- Settings: start screen -->
+    <string name="settings_home_sub">Search bar, info line, grid</string>
+    <string name="settings_panel_sub">%1$s layout</string>
+    <string name="settings_notifications_sub">Badges and cards</string>
+    <string name="settings_privacy_on">No assistant: on</string>
+    <string name="settings_privacy_off">No assistant: off</string>
+    <string name="settings_about_sub">Setup, version, licence</string>
+    <string name="style_phone">Phone</string>
+    <string name="style_board">Big Board</string>
+    <string name="style_tonal">Tonal</string>
+    <string name="style_ink">Ink</string>
+    <string name="style_glass">Glass</string>
+    <string name="theme_phone_note">Your phone\'s colours, dark mode and font.</string>
+    <string name="theme_glass_note">Frosted see-through surfaces over your wallpaper, white text and Manrope.</string>
+    <string name="theme_ink_note">Light paper, black ink, a red accent and Space Grotesk. Always light.</string>
+    <string name="theme_tonal_note">Rounded shapes and Roboto Flex, in your wallpaper\'s colour. Follows dark mode.</string>
+    <string name="theme_board_note">A blue grid on near-black, glyph icons, a red accent and IBM Plex Mono. Always dark.</string>
+    <string name="theme_phone_more">Your phone\'s own home-screen settings, like theme stores, icon packs, its icon shape or its themed-icons switch, stay with that home screen. Flex UI\'s own icon shape and style are under Icons, below.</string>
+    <string name="theme_icons">Icons</string>
+    <!-- %1$s: the shape's name, %2$s: the style's name, e.g. "Circle · Normal" -->
+    <string name="theme_icons_sub">%1$s · %2$s</string>
+    <string name="shape_circle">Circle</string>
+    <string name="shape_squircle">Squircle</string>
+    <string name="shape_square">Square</string>
+    <string name="shape_none">None</string>
+    <string name="style_normal">Normal</string>
+    <string name="screen_icons">Icons</string>
+    <string name="icons_shape">Shape</string>
+    <string name="icons_style">Style</string>
+    <string name="icons_note">Each theme starts on its own shape and style, and keeps the ones you pick for it.</string>
+    <string name="icon_shape_preview">Your home screen with these icons</string>
+    <string name="layout_tiles">Tiles</string>
+    <string name="layout_list">List</string>
+    <string name="layout_split">Split</string>
+    <string name="layout_sides">Two sides</string>
+
+    <!-- Settings: home screen -->
+    <string name="home_search_bar">Search bar</string>
+    <string name="home_search_bar_sub">Finds apps on this phone only</string>
+    <string name="home_rotate">Rotate home screen</string>
+    <string name="home_rotate_sub">Turns with the phone. Off keeps it upright.</string>
+    <string name="grid_title">Grid</string>
+    <string name="grid_title_large">Grid on large screens</string>
+    <string name="grid_columns">Columns</string>
+    <string name="grid_rows">Rows</string>
+    <plurals name="grid_n_columns">
+        <item quantity="one">%d column</item>
+        <item quantity="other">%d columns</item>
+    </plurals>
+    <plurals name="grid_n_rows">
+        <item quantity="one">%d row</item>
+        <item quantity="other">%d rows</item>
+    </plurals>
+
+    <!-- Settings: bottom row -->
+    <string name="picker_close">Close</string>
+
+    <!-- Notifications settings -->
+    <string name="settings_notifications_no_access">Needs notification access</string>
+    <string name="settings_notifications_stopped">Paused by your phone</string>
+    <string name="notify_access">Notification access</string>
+    <string name="notify_access_on">On. Manage it in Android\'s settings.</string>
+    <string name="notify_access_needed">Badges and cards need notification access. Flex UI reads notifications only to show them on this phone.</string>
+    <string name="notify_access_allow">Allow notification access</string>
+    <string name="notify_stopped_title">Your phone paused Flex UI\'s notifications</string>
+    <string name="notify_stopped_body">A battery saver stopped Flex UI from reading notifications. Let Flex UI run in the background.</string>
+    <string name="notify_stopped_open">Open battery settings</string>
+    <string name="battery_hint_xiaomi">On Xiaomi phones, also turn on Autostart for Flex UI.</string>
+    <string name="battery_hint_oppo">On OPPO, realme and OnePlus phones, also allow Flex UI\'s background activity.</string>
+    <string name="battery_hint_vivo">On vivo phones, also allow Flex UI\'s high background power use.</string>
+    <string name="battery_hint_huawei">On Honor and Huawei phones, set Flex UI\'s app launch to manage manually.</string>
+    <string name="battery_hint_samsung">On Samsung phones, also add Flex UI to the never sleeping apps.</string>
+    <string name="badges_title">Badges on icons</string>
+    <string name="badge_dot">Dot</string>
+    <string name="badge_dot_note">A small dot, like Android.</string>
+    <string name="badge_count">Count</string>
+    <string name="badge_count_note">How many are waiting.</string>
+    <string name="badge_ring">Ring</string>
+    <string name="badge_ring_note">A coloured ring round the icon.</string>
+    <string name="badge_glow">Glow</string>
+    <string name="badge_glow_note">The icon glows softly.</string>
+    <string name="badge_bar">Underline</string>
+    <string name="badge_bar_note">A bar under the icon.</string>
+    <string name="badge_preview">Preview</string>
+    <string name="badge_preview_note">The label shows the latest message.</string>
+    <string name="cards_title">Cards in the panel</string>
+    <string name="cards_compact">Compact</string>
+    <string name="cards_compact_note">One row each, like Android.</string>
+    <string name="cards_bubbles">Bubbles</string>
+    <string name="cards_bubbles_note">Conversation bubbles with the sender.</string>
+    <string name="cards_stacked">By app</string>
+    <string name="cards_stacked_note">One card per app, “+N more”.</string>
+    <string name="cards_minimal">Minimal</string>
+    <string name="cards_minimal_note">One line, no icons.</string>
+    <string name="cards_stacks">Stacks</string>
+    <string name="cards_stacks_note">Rounded cards, one stack per app; tap to fan out.</string>
+
+    <!-- Badges and notification cards -->
+    <plurals name="badge_notifications">
+        <item quantity="one">%d notification</item>
+        <item quantity="other">%d notifications</item>
+    </plurals>
+    <string name="notify_none">No notifications</string>
+    <string name="notify_dismiss">Dismiss</string>
+    <string name="notify_clear">Clear</string>
+    <string name="notify_clear_app">Clear %1$s</string>
+    <string name="notify_clear_all">Clear all</string>
+    <plurals name="notify_more">
+        <item quantity="one">+%1$d more</item>
+        <item quantity="other">+%1$d more</item>
+    </plurals>
+    <string name="notify_show_less">Show less</string>
+    <string name="notify_show_all">Show all</string>
+    <plurals name="notify_stack">
+        <item quantity="one">%1$d notification</item>
+        <item quantity="other">%1$d notifications</item>
+    </plurals>
+    <plurals name="notify_stack_from">
+        <item quantity="one">%1$d notification from %2$s</item>
+        <item quantity="other">%1$d notifications from %2$s</item>
+    </plurals>
+
+    <!-- Pull-down panel -->
+    <string name="section_toggles">Quick toggles</string>
+    <string name="section_brightness">Brightness</string>
+    <string name="section_brightness_volume">Brightness and volume</string>
+    <string name="slider_volume">Media volume</string>
+    <string name="section_media">Media</string>
+    <string name="section_notifications">Notifications</string>
+    <string name="section_next_event">Next event</string>
+    <string name="panel_empty">Your panel is empty</string>
+    <string name="toggle_flashlight">Flashlight</string>
+    <string name="toggle_dnd">Do not disturb</string>
+    <string name="toggle_rotate">Auto-rotate</string>
+    <string name="toggle_wifi">Wi-Fi</string>
+    <string name="toggle_mobile_data">Mobile data</string>
+    <string name="toggle_airplane">Airplane mode</string>
+    <string name="toggle_battery_saver">Battery saver</string>
+    <string name="toggle_location">Location</string>
+    <string name="toggle_dark_theme">Dark theme</string>
+    <string name="toggle_hotspot">Hotspot</string>
+    <string name="toggle_night_light">Night light</string>
+    <string name="toggle_data_saver">Data saver</string>
+    <string name="toggle_cast">Cast</string>
+    <string name="toggle_live_caption">Live Caption</string>
+    <string name="toggle_auto_sync">Auto-sync</string>
+    <string name="toggle_stay_awake">Stay awake</string>
+    <string name="toggle_work_apps">Work apps</string>
+    <string name="toggle_screenshot">Screenshot</string>
+    <string name="toggle_lock_screen">Lock screen</string>
+    <string name="toggle_power_menu">Power menu</string>
+    <string name="tiles_all">All tiles</string>
+    <string name="tiles_back">Back</string>
+    <string name="tiles_page">Page %1$d</string>
+    <string name="toggle_bluetooth">Bluetooth</string>
+    <string name="toggle_nfc">NFC</string>
+    <string name="toggle_volume">Volume</string>
+    <string name="toggle_on">On</string>
+    <string name="toggle_off">Off</string>
+    <string name="toggle_opens_android">Open in Android</string>
+    <string name="toggle_open_settings">Open settings</string>
+    <string name="brightness_auto">Auto</string>
+    <string name="brightness_needs_access">Changing brightness needs “Modify system settings”.</string>
+    <string name="brightness_allow">Allow</string>
+    <string name="media_nothing">Nothing playing</string>
+    <string name="media_needs_access">Media controls need notification access</string>
+    <string name="media_play">Play</string>
+    <string name="media_pause">Pause</string>
+    <string name="media_next">Next</string>
+    <string name="media_previous">Previous</string>
+    <string name="calendar_needs">See your next event here.</string>
+    <string name="calendar_allow">Allow calendar</string>
+    <string name="calendar_nothing">Nothing in the next 24 hours</string>
+    <string name="calendar_all_day">All day</string>
+    <string name="calendar_tomorrow">Tomorrow, %1$s</string>
+    <string name="calendar_no_title">(No title)</string>
+    <string name="privacy_no_assistant">No assistant</string>
+    <string name="privacy_no_assistant_sub">Gemini off, and no assistant at all</string>
+    <string name="privacy_done">No assistant is active</string>
+    <string name="privacy_done_body">Gemini is off and no app is the digital assistant. Flex UI checks again each time you come home.</string>
+    <string name="privacy_gemini_back">Gemini is back on</string>
+    <string name="privacy_gemini_back_body">An update switched it on again. Turn it off once more to stay assistant-free.</string>
+    <string name="privacy_assistant_back">An assistant is back</string>
+    <string name="privacy_assistant_back_body">An app is the digital assistant again. Set it to None once more to stay assistant-free.</string>
+    <plurals name="privacy_steps_left">
+        <item quantity="one">%d step left</item>
+        <item quantity="other">%d steps left</item>
+    </plurals>
+    <string name="privacy_pending_body">Android asks you to make these changes yourself. Flex UI opens the right screen and checks it when you come back.</string>
+    <string name="privacy_never">Flex UI never starts an assistant: no assistant gesture, and search only looks for apps on this phone.</string>
+    <string name="privacy_google_title">Also in your Google account</string>
+    <string name="privacy_google_row">Gemini in Gmail, Messages and Chrome</string>
+    <string name="privacy_google_sub">A Google account setting, not a phone one</string>
+    <string name="privacy_google_note">Each Google app switches Gemini off in its “Google Workspace smart features” settings. Flex UI opens Google\'s help on them, in the browser.</string>
+    <string name="step_none_title">Set the digital assistant to None</string>
+    <string name="step_none_path">Settings › Apps › Default apps › Digital assistant app</string>
+    <string name="step_none_open">Open Default apps</string>
+    <string name="step_none_ask">Did you set it to None?</string>
+    <string name="step_none_yes">Yes, it\'s None</string>
+    <string name="step_gemini_title">Turn off the Gemini app</string>
+    <string name="step_gemini_path">Its App info page › Disable. Android keeps it installed but stops it.</string>
+    <string name="step_gemini_missing">Gemini isn\'t on this phone</string>
+    <string name="step_gemini_open">Open Gemini’s App info</string>
+    <string name="step_power_title">Power button: no assistant</string>
+    <string name="step_power_open">Open Settings</string>
+    <string name="step_power_ask">Did you set press and hold to the power menu?</string>
+    <string name="step_power_yes">Yes, I changed it</string>
+    <string name="step_power_missing">My phone doesn\'t have this</string>
+    <string name="step_done">Done</string>
+    <string name="assistant_chip_fix">Fix</string>
+    <string name="assistant_chip_fix_label">Open Privacy</string>
+    <string name="settings_privacy_active">No assistant: active</string>
+    <string name="settings_privacy_pending">No assistant: steps left</string>
+    <string name="settings_privacy_broken">No assistant: needs a fix</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_licence">Licence</string>
+    <string name="about_fonts">Fonts, under the SIL Open Font License 1.1</string>
+    <string name="about_third_party">Other third-party components remain under their own licences.</string>
+    <string name="panel_customize">Customize</string>
+    <string name="panel_customize_label">Customize the panel</string>
+    <string name="panel_hint_left">Swipe down on the right half for controls</string>
+    <string name="panel_hint_right">Swipe down on the left half for notifications</string>
+    <string name="panel_layout_title">Layout</string>
+    <string name="panel_sections_title">Sections, top to bottom</string>
+    <string name="panel_everywhere_title">Open from any app</string>
+    <string name="panel_contents_hidden">Contents hidden</string>
+    <string name="panel_everywhere_on">On</string>
+    <string name="panel_everywhere_off">Off</string>
+    <string name="panel_everywhere_disclosure_title">Open the panel from any app?</string>
+    <string name="panel_everywhere_disclosure">To open its panel when you swipe down from the top of the screen, in any app, on the home screen or on the lock screen, Flex UI uses an Android accessibility service.\n\nIt only places an invisible strip over the status bar to catch that swipe, draws the panel on top, and closes Android\'s own menu if that swipe opened it too. On the lock screen, notifications show only as much as your phone\'s lock screen settings allow.\n\nIt doesn\'t read what\'s on your screen, what you type, or anything from other apps, and nothing leaves your phone.\n\nAndroid will warn that the service can view and control your screen; you can turn it off there at any time.\n\nNext, Android\'s accessibility settings open: choose \"Flex UI panel\" and turn it on.</string>
+    <string name="panel_everywhere_continue">Continue</string>
+    <string name="panel_everywhere_service_label">Flex UI panel</string>
+    <string name="panel_everywhere_service_summary">Swipe down from the top of the screen in any app to open Flex UI\'s panel.</string>
+    <string name="panel_everywhere_service_description">Opens Flex UI\'s panel when you swipe down from the top of the screen in any app. It places an invisible strip over the status bar to catch that swipe and draws the panel over the app. It doesn\'t read your screen, what you type or other apps\' content, and nothing leaves your phone.</string>
+    <string name="panel_move_up">Move %1$s up</string>
+    <string name="panel_move_down">Move %1$s down</string>
+    <string name="layout_tiles_note">Quick tiles grid above the cards.</string>
+    <string name="layout_list_note">One row per section, switches on the right.</string>
+    <string name="layout_split_note">Controls on the left, notifications on the right.</string>
+    <string name="layout_sides_note">Swipe down on the left for notifications, on the right for controls.</string>
+
+    <!-- App popup -->
+    <string name="popup_open">Shortcuts and app info</string>
+    <string name="popup_app_info">App info</string>
+    <string name="popup_uninstall">Uninstall</string>
+    <string name="home_menu_theme">Theme</string>
+    <string name="home_menu_wallpaper">Wallpaper</string>
+    <string name="home_menu_arrange">Arrange icons</string>
+    <string name="home_menu_settings">Home settings</string>
+    <string name="wallpaper_board_label">Flex UI – Big Board</string>
+    <string name="wallpaper_board_description">Big Board\'s blue grid on near-black.</string>
+    <string name="wallpaper_ink_label">Flex UI – Ink paper</string>
+    <string name="wallpaper_ink_description">Ink\'s light paper, for Flex UI\'s Ink theme.</string>
+    <string name="theme_board_wallpaper">Use the Big Board wallpaper</string>
+    <string name="theme_board_wallpaper_sub">Adds Flex UI\'s grid to your wallpapers. Your own wallpapers stay.</string>
+    <string name="theme_ink_wallpaper">Use the Ink paper wallpaper</string>
+    <string name="theme_ink_wallpaper_sub">Adds Flex UI\'s paper to your wallpapers. Your own wallpapers stay.</string>
+    <!-- The line under the time: each item's value (%d / %s filled in by Flex UI). -->
+    <string name="info_battery_value" formatted="false">%d%%</string>
+    <string name="info_unread_value" formatted="false">%d new</string>
+    <string name="info_dnd_value">DND</string>
+    <string name="info_vibrate_value">Vibrate</string>
+    <string name="info_silent_value">Silent</string>
+    <string name="info_wifi_value">Wi-Fi</string>
+    <string name="info_mobile_value">Mobile</string>
+    <string name="info_offline_value">Offline</string>
+    <string name="info_storage_value" formatted="false">%s GB free</string>
+    <string name="info_week_value" formatted="false">W%d</string>
+    <string name="info_countdown_one_value" formatted="false">%1$d day to %2$s</string>
+    <string name="info_countdown_many_value" formatted="false">%1$d days to %2$s</string>
+    <string name="info_countdown_today_value" formatted="false">Today: %s</string>
+    <string-array name="info_moon_phases">
+        <item>New moon</item>
+        <item>Waxing crescent</item>
+        <item>First quarter</item>
+        <item>Waxing gibbous</item>
+        <item>Full moon</item>
+        <item>Waning gibbous</item>
+        <item>Last quarter</item>
+        <item>Waning crescent</item>
+    </string-array>
+    <!-- "Info line" settings: the line under the clock. -->
+    <string name="screen_info">Info line</string>
+    <string name="info_date_only">Date only</string>
+    <string name="info_needs_access">Needs your permission</string>
+    <string name="info_doesnt_fit">Doesn\'t fit on this screen</string>
+    <string name="info_allow">Allow</string>
+    <string name="info_battery">Battery</string>
+    <string name="info_alarm">Next alarm</string>
+    <string name="info_event">Next event</string>
+    <string name="info_unread">Notifications</string>
+    <string name="info_playing">Now playing</string>
+    <string name="info_dnd">Do Not Disturb</string>
+    <string name="info_sound">Sound mode</string>
+    <string name="info_connection">Connection</string>
+    <string name="info_storage">Free storage</string>
+    <string name="info_week">Week number</string>
+    <string name="info_zone">Second time zone</string>
+    <string name="info_countdown">Countdown</string>
+    <string name="info_moon">Moon phase</string>
+    <string name="info_battery_example">84%</string>
+    <string name="info_alarm_example">07:00</string>
+    <string name="info_event_example">14:00 Dentist (today or tomorrow)</string>
+    <string name="info_unread_example">3 new</string>
+    <string name="info_playing_example">The song\'s title</string>
+    <string name="info_dnd_example">Shown only when on</string>
+    <string name="info_sound_example">Silent or Vibrate, only when set</string>
+    <string name="info_connection_example">Wi-Fi, Mobile or Offline</string>
+    <string name="info_storage_example">38 GB free</string>
+    <string name="info_week_example">W47</string>
+    <string name="info_zone_example">NYC 05:42</string>
+    <string name="info_countdown_example">12 days to Holiday</string>
+    <string name="info_moon_example">Its picture</string>
+    <string name="info_zone_pick">Time zone</string>
+    <string name="info_zone_choose">Choose a time zone</string>
+    <string name="info_zone_label">Short name (optional)</string>
+    <string name="info_zone_search">Search</string>
+    <string name="info_countdown_label">What it\'s for</string>
+    <string name="info_countdown_date">Day</string>
+    <string name="info_countdown_choose">Choose a day</string>
+
+    <!-- Setup: the "needs a fix" notification. No list of what broke (owner). -->
+    <string name="setup_channel">Setup</string>
+    <string name="setup_notice_title">Flex UI needs a fix</string>
+    <string name="setup_notice_text">Some permissions are missing. Tap to fix them.</string>
+
+    <!-- Setup: the walkthrough (docs/ui-prototype/js/setup.js holds the reference copy). -->
+    <string name="setup_title_setup">Set up Flex UI</string>
+    <string name="setup_title_review">Setup</string>
+    <string name="setup_title_fix">Fix Flex UI</string>
+    <string name="setup_progress">Step %1$d of %2$d</string>
+    <plurals name="setup_welcome">
+        <item quantity="one">Welcome to Flex UI · %d short step</item>
+        <item quantity="other">Welcome to Flex UI · %d short steps</item>
+    </plurals>
+    <string name="setup_next">Next</string>
+    <string name="setup_back">Back</string>
+    <string name="setup_leave">Back to settings</string>
+    <string name="setup_close">Close</string>
+    <string name="setup_done">Done</string>
+    <string name="setup_next_opens">Next opens these in Android</string>
+    <string name="setup_home_name">Home app</string>
+    <string name="setup_home_title">Make Flex UI your home app</string>
+    <string name="setup_home_intro">Android shows your home app when you press Home. You can switch back any time in Android’s settings.</string>
+    <string name="setup_look_name">Look</string>
+    <string name="setup_look_title">Choose a look</string>
+    <string name="setup_look_intro">Change it any time in Settings › Theme.</string>
+    <string name="setup_home_screen_name">Home screen</string>
+    <string name="setup_home_screen_title">Home screen</string>
+    <string name="setup_home_screen_intro">How your apps are laid out, and the info line under the clock.</string>
+    <string name="setup_notifications_name">Notifications</string>
+    <string name="setup_notifications_title">Notifications</string>
+    <string name="setup_notifications_intro">How Flex UI shows the notifications you get.</string>
+    <string name="setup_panel_name">Pull-down panel</string>
+    <string name="setup_panel_title">Pull-down panel</string>
+    <string name="setup_panel_intro">What you see when you swipe down on the home screen.</string>
+    <string name="setup_privacy_name">Privacy</string>
+    <string name="setup_privacy_title">Privacy</string>
+    <string name="setup_privacy_intro">Flex UI never starts an assistant. It can also help you turn every assistant off.</string>
+    <string name="setup_done_name">All set</string>
+    <string name="setup_done_title">All set</string>
+    <string name="setup_done_body">Flex UI is set up.</string>
+    <string name="setup_left_off">Still off: %s. Each one is asked for again where it’s used, or in Settings › About › Setup.</string>
+    <string name="setup_all_on">Everything Flex UI uses is on.</string>
+    <string name="setup_needs_permission">Needs your permission</string>
+    <string name="setup_needs_action">Needs your action</string>
+    <string name="setup_popup_count">%1$s · %2$d of %3$d</string>
+    <string name="setup_allow">Allow</string>
+    <string name="setup_allow_home">Set as home app</string>
+    <string name="setup_allow_wallpaper">Open the preview</string>
+    <string name="setup_not_now">Not now</string>
+    <string name="setup_cancel">Cancel</string>
+    <string name="setup_try_again">Try again</string>
+    <string name="setup_keep_off">Keep it off</string>
+    <string name="setup_still_off">Still off. You can also allow it later, where it’s used.</string>
+    <string name="setup_still_off_home">Still off. Flex UI can’t be your home screen without it.</string>
+    <string name="setup_no_screen">This phone didn’t open anything for this. Try again, or allow it later where it’s used.</string>
+    <string name="setup_still_off_fix">Still off. Allow it, or keep it off.</string>
+    <string name="setup_restricted">Greyed out in Android? Open Flex UI’s App info, tap ⋮ › Allow restricted settings, then try again.</string>
+    <string name="setup_open_app_info">Open App info</string>
+    <string name="setup_was_on">This was on and is off now.</string>
+    <string name="setup_not_allowed">Not allowed yet</string>
+    <string name="setup_not_set">Not set yet</string>
+    <string name="setup_set">Set</string>
+    <string name="setup_fix_intro">These were on and are off now.</string>
+    <string name="setup_fixed">Fixed</string>
+    <plurals name="setup_kept_off">
+        <item quantity="one">Kept off: %s. Flex UI won’t remind you about it.</item>
+        <item quantity="other">Kept off: %s. Flex UI won’t remind you about them.</item>
+    </plurals>
+    <string name="setup_all_back">Everything Flex UI uses is back on.</string>
+    <string name="setup_back_on">Back on</string>
+    <string name="setup_kept">Kept off</string>
+    <!-- Setup: each permission's popup. Its name, title (ask), what it's for (why) and what Android shows next (how). -->
+    <string name="need_home">Home app</string>
+    <string name="why_home">Android shows your home app when you press Home. Flex UI also needs it to list app shortcuts.</string>
+    <string name="how_home">Android asks next: pick Flex UI, then tap “Set as default”.</string>
+    <string name="need_board_wallpaper">Big Board background</string>
+    <string name="ask_board_wallpaper">Set the Big Board background</string>
+    <string name="why_board_wallpaper">Big Board draws its blue grid as the phone’s wallpaper. Your own pictures stay in the phone’s wallpapers.</string>
+    <string name="how_board_wallpaper">Android shows its wallpaper preview: tap “Set wallpaper”.</string>
+    <string name="need_ink_wallpaper">Ink paper background</string>
+    <string name="ask_ink_wallpaper">Set the Ink paper background</string>
+    <string name="why_ink_wallpaper">Ink draws its light paper as the phone’s wallpaper. Your own pictures stay in the phone’s wallpapers.</string>
+    <string name="how_ink_wallpaper">Android shows its wallpaper preview: tap “Set wallpaper”.</string>
+    <string name="need_calendar">Calendar</string>
+    <string name="ask_calendar">Allow access to your calendar</string>
+    <string name="why_calendar">To show your next event. Flex UI only reads your calendar, on this phone.</string>
+    <string name="how_dialog">Android asks next: tap “Allow”.</string>
+    <string name="need_notifications">Notification access</string>
+    <string name="ask_notifications">Allow notification access</string>
+    <string name="why_notifications">Badges, cards and media controls need it. Flex UI reads notifications only to show them on this phone.</string>
+    <string name="how_notifications">Android opens Notification access: turn Flex UI on, then come back.</string>
+    <string name="need_write_settings">Modify system settings</string>
+    <string name="ask_write_settings">Allow “Modify system settings”</string>
+    <string name="why_write_settings">For the brightness slider and the auto-rotate toggle.</string>
+    <string name="how_write_settings">Android opens “Modify system settings”: turn the switch on, then come back.</string>
+    <string name="need_dnd">Do Not Disturb access</string>
+    <string name="ask_dnd">Allow Do Not Disturb access</string>
+    <string name="why_dnd">For the Do not disturb toggle.</string>
+    <string name="how_dnd">Android opens Do Not Disturb access: turn Flex UI on, then come back.</string>
+    <string name="ask_any_app">Turn on “Flex UI panel” in Accessibility</string>
+    <string name="how_any_app">Android opens Accessibility: turn “Flex UI panel” on, then come back.</string>
+    <string name="need_post">Flex UI notifications</string>
+    <string name="ask_post">Allow Flex UI notifications</string>
+    <string name="why_post">Flex UI posts a notification only when one of its permissions gets switched off, and nothing else.</string>
+    <string name="how_post_settings">Android opens Flex UI’s notification settings: turn notifications on, then come back.</string>
+    <string name="setup_uses_calendar">Uses your calendar</string>
+    <string name="setup_over_other_apps">Over other apps</string>
+    <string name="setup_any_app_sub">Swipe down from the top of the screen in any app</string>
+    <string name="settings_setup">Setup</string>
+    <string name="settings_setup_all">All set</string>
+    <plurals name="settings_setup_off">
+        <item quantity="one">All set · %d off</item>
+        <item quantity="other">All set · %d off</item>
+    </plurals>
+    <plurals name="settings_setup_fix">
+        <item quantity="one">%d needs a fix</item>
+        <item quantity="other">%d need a fix</item>
+    </plurals>
 </resources>
