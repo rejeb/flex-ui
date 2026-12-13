@@ -105,6 +105,8 @@ class SetupStepsTest {
         compose.onNodeWithTag("setupNext").performClick()
         compose.onNodeWithTag("setupPopup-ANY_APP").assertExists()
         compose.onNode(hasText("invisible strip over the status bar", substring = true) and hasAnyAncestor(hasTestTag("setupPopup-ANY_APP"))).assertExists()
+        // Play: the disclosure names every use of the service, the global-action tiles included.
+        compose.onNode(hasText("Screenshot, Lock screen and Power menu tiles", substring = true) and hasAnyAncestor(hasTestTag("setupPopup-ANY_APP"))).assertExists()
     }
 
     @Test fun openFromAnyAppSwitchedOffIsNotAsked() {
