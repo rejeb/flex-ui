@@ -23,6 +23,11 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.isDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.unit.DpRect
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.width
+import androidx.compose.ui.unit.height
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -126,6 +131,38 @@ class AllTilesTest {
         panel(); val row = shortRow(); assertEquals(listOf(3, 3), row.groupBy { it.top }.values.map { it.size })
         row.forEach { assertTrue("$it", it.width >= 48f && it.height >= 48f) }
     }
+    // Tiles are 48 dp on every phone (owner, 2026-12-13): they grew with the screen (huge on a POCO C75, a Pixel Fold).
+    private fun assertAll48(row: List<DpRect>) = row.forEach { assertEquals("$it", 48f, it.width.value, 0.5f); assertEquals("$it", 48f, it.height.value, 0.5f) }
+    private fun shortRowDp() = firstSix.map { compose.onNodeWithTag("toggle-$it").getUnclippedBoundsInRoot() }
+    private fun panelDp() = compose.onNodeWithTag("panel").getUnclippedBoundsInRoot()
+    @Config(qualifiers = "w320dp-h640dp")
+    @Test fun narrowPhoneTilesAre48dp() { panel(); assertAll48(shortRowDp()) }
+    @Config(qualifiers = "w360dp-h800dp")
+    @Test fun usualPhoneTilesAre48dp() { panel(); assertAll48(shortRowDp()) }
+    @Config(qualifiers = "w412dp-h915dp")
+    @Test fun largePhoneTilesAre48dp() { panel(); assertAll48(shortRowDp()) }
+    @Config(qualifiers = "w412dp-h915dp")
+    @Test fun iconOnlyTilesAre48dp() { panel(layout = PanelLayout.SIDES, side = PanelSide.RIGHT); assertAll48(shortRowDp()) }
+
+    // An unfolded Fold (as wide as a tablet): the panel covers the width, the short row stays six 48 dp tiles, centred.
+    @Config(qualifiers = "w790dp-h820dp")
+    @Test fun unfoldedFoldPanelCoversTheWidth() { panel(); assertTrue("${panelDp()}", panelDp().width > 760.dp) }
+    @Config(qualifiers = "w790dp-h820dp")
+    @Test fun unfoldedFoldShortRowIsSix48dpTilesCentred() {
+        panel(); val row = shortRowDp(); assertAll48(row); assertEquals(1, row.map { it.top }.toSet().size)
+        val p = panelDp()
+        assertEquals((p.left + p.right).value / 2, (row.first().left + row.last().right).value / 2, 1f)
+        assertTrue("$row", row.last().right - row.first().left < 48.dp * 6 + 16.dp * 5 + 1.dp)
+    }
+    @Config(qualifiers = "w790dp-h820dp")
+    @Test fun unfoldedFoldTilePagesAreCentred() {
+        panel(allTiles = true); val row = pageOne.take(4).map { compose.onNodeWithTag("toggle-$it").getUnclippedBoundsInRoot() }
+        assertEquals(1, row.map { it.top }.toSet().size)
+        val p = panelDp()
+        assertEquals((p.left + p.right).value / 2, (row.first().left + row.last().right).value / 2, 1f)
+        assertTrue("$row", row.last().right - row.first().left < 400.dp)
+    }
+
     @Test fun allTilesButtonAsksForAllTiles() { panel(); compose.onNodeWithTag("allTilesButton").performClick(); assertEquals(1, asks) }
 
     // ---- The second slide down ----

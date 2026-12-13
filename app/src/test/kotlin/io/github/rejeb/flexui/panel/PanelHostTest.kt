@@ -142,11 +142,12 @@ open class PanelHostTest {
     }
 
     @Config(qualifiers = "sw840dp-w1200dp-h840dp-land")
-    @Test fun tabletPanelIsACard() { panel(); assertTrue(compose.onNodeWithTag("panel").getUnclippedBoundsInRoot().width <= 480.dp) }
+    // The whole width on tablets and unfolded Folds too (owner, 2026-12-13; was a card of at most 480 dp).
+    @Test fun tabletPanelCoversTheWidth() { panel(); assertTrue(compose.onNodeWithTag("panel").getUnclippedBoundsInRoot().width > 1160.dp) }
     @Config(qualifiers = "sw840dp-w1200dp-h840dp-land")
-    @Test fun tabletTwoSidesAreTwoEdgeCards() {
-        panel(layout = PanelLayout.SIDES, side = PanelSide.RIGHT); assertTrue(compose.onNodeWithTag("panel").getUnclippedBoundsInRoot().left > 600.dp)
-        panel(layout = PanelLayout.SIDES, side = PanelSide.LEFT); assertTrue(compose.onNodeWithTag("panel").getUnclippedBoundsInRoot().left < 40.dp)
+    @Test fun tabletTwoSidesCoverTheWidth() {
+        panel(layout = PanelLayout.SIDES, side = PanelSide.RIGHT); assertTrue(compose.onNodeWithTag("panel").getUnclippedBoundsInRoot().width > 1160.dp)
+        panel(layout = PanelLayout.SIDES, side = PanelSide.LEFT); assertTrue(compose.onNodeWithTag("panel").getUnclippedBoundsInRoot().width > 1160.dp)
     }
 
     // ---- Swiping up closes the panel (home screen and over other apps alike) ----

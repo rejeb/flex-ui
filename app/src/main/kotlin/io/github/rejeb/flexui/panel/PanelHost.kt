@@ -33,12 +33,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import io.github.rejeb.flexui.core.style.StyleTokens
 import io.github.rejeb.flexui.settings.settingsBackdrop
@@ -66,8 +64,8 @@ import io.github.rejeb.flexui.home.HomeActions
 import io.github.rejeb.flexui.home.HomeUiState
 
 /**
- * Flex UI's pull-down panel: a card from the top, or from its own edge in the Two sides layout, at most 480 dp wide
- * so it stays a card on tablets. Tapping outside closes it.
+ * Flex UI's pull-down panel: a card from the top, the screen's whole width on every screen (owner, 2026-12-13:
+ * tablets and unfolded Folds too; it was at most 480 dp). Tapping outside closes it.
  */
 /**
  * The same everywhere (owner, 2026-11-22): on the home screen, over apps and on the lock screen the panel covers the
@@ -115,17 +113,12 @@ fun PanelHost(
             Modifier.fillMaxSize().background(panelBackdrop(t, wallpaper)).testTag("panelScrim")
                 .clickable(interactionSource = null, indication = null, onClickLabel = stringResource(R.string.panel_close), onClick = actions.onBack),
         )
-        val align = when (side) {
-            PanelSide.LEFT -> Alignment.TopStart
-            PanelSide.RIGHT -> Alignment.TopEnd
-            null -> Alignment.TopCenter
-        }
         // Ink: the card in paper with a black edge. Glass: the strong deep tint with a white edge, over the opaque blend:
         // nothing is blurred behind the panel, and on a light blend the lighter tint left its dim text unreadable.
         val shape = inkCorners(t, large = true, if (t.squareCorners) RectangleShape else RoundedCornerShape(28.dp))
         Surface(
-            Modifier.align(align).windowInsetsPadding(WindowInsets.safeDrawing).padding(8.dp)
-                .widthIn(max = 480.dp).fillMaxWidth().heightIn(min = 160.dp).testTag("panel").inkEdge(t, shape),
+            Modifier.windowInsetsPadding(WindowInsets.safeDrawing).padding(8.dp)
+                .fillMaxWidth().heightIn(min = 160.dp).testTag("panel").inkEdge(t, shape),
             shape = shape,
             color = when {
                 t.style == Style.INK -> Color(t.background ?: t.surface)

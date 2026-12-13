@@ -17,6 +17,7 @@
 package io.github.rejeb.flexui.panel
 
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -114,30 +115,36 @@ internal fun TogglesSection(
 
 /** The first slide's short row. */
 internal const val TILE_STRIP = 6
-/** Android's touch-target guideline. */
-private val MIN_TOUCH = 48.dp
-/** A tile of the short row's two rows of three. */
-private val NARROW_TILE = 56.dp
+/**
+ * An icon-only tile, on every phone (owner, 2026-12-13): Android's touch-target size. Tiles used to grow with the
+ * screen's width (huge on a POCO C75, a Pixel Fold).
+ */
+private val TILE = 48.dp
+/** The short row's gaps: the widest that fits, up to this (a wide screen's row stays together, centred). */
+private val MAX_GAP = 16.dp
+/** Tight gaps under this: two rows of three instead. */
+private val MIN_GAP = 4.dp
+/** A named tile's column at most (all tiles' pages stay together, centred, on a wide screen). */
+private val NAMED_CELL = 88.dp
 
 /**
- * Tiles' short row: six icons in one row while each stays a [MIN_TOUCH] target, with the prototype's 8 dp gaps or,
- * a little tighter, 4 dp (a usual 360 dp phone); narrower (a small phone, a foldable's cover screen), two rows of
- * three [NARROW_TILE] tiles.
+ * Tiles' short row: six [TILE]s in one row, centred, with gaps between [MIN_GAP] and [MAX_GAP]; narrower (a small
+ * phone), two rows of three.
  */
 @Composable
 private fun ToggleStrip(shown: List<QuickToggle>, t: StyleTokens, actions: ToggleActions) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val gap = listOf(8.dp, 4.dp).firstOrNull { (maxWidth - it * (TILE_STRIP - 1)) / TILE_STRIP >= MIN_TOUCH }
-        if (gap != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                shown.forEach { ToggleTile(it, t, named = false, actions, Modifier.weight(1f)) }
-                repeat(TILE_STRIP - shown.size) { Spacer(Modifier.weight(1f)) }
+        // Whole dp: a fraction rounds into the last tile (47 dp on a 360 dp phone).
+        val gap = minOf(MAX_GAP, ((maxWidth - TILE * TILE_STRIP) / (TILE_STRIP - 1)).value.toInt().dp)
+        if (gap >= MIN_GAP) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap, Alignment.CenterHorizontally)) {
+                shown.forEach { ToggleTile(it, t, named = false, actions, Modifier.size(TILE)) }
             }
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 shown.chunked(TILE_STRIP / 2).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        row.forEach { ToggleTile(it, t, named = false, actions, Modifier.size(NARROW_TILE)) }
+                        row.forEach { ToggleTile(it, t, named = false, actions, Modifier.size(TILE)) }
                     }
                 }
             }
@@ -269,16 +276,25 @@ private fun readOn(g: AppGraph): Set<QuickToggle> = QuickToggle.entries.filterTo
 
 private class ToggleActions(val isOn: (QuickToggle) -> Boolean, val tap: (QuickToggle) -> Unit, val hold: (QuickToggle) -> Unit)
 
+/**
+ * Tiles in rows, centred: named tiles four a row in columns of at most [NAMED_CELL]; icon-only [TILE]s as many as
+ * fit, up to four.
+ */
 @Composable
 private fun ToggleGrid(shown: List<QuickToggle>, t: StyleTokens, mode: SectionMode, actions: ToggleActions, modifier: Modifier) {
     val named = mode == SectionMode.GRID
-    BoxWithConstraints(modifier.fillMaxWidth()) {
-        val cols = if (!named && maxWidth < 320.dp) 2 else 4
-        Column(verticalArrangement = Arrangement.spacedBy(if (named) 12.dp else 10.dp)) {
+    val gap = if (named) 6.dp else 10.dp
+    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        val cols = if (named) 4 else ((maxWidth + gap) / (TILE + gap)).toInt().coerceIn(1, 4)
+        Column(
+            if (named) Modifier.widthIn(max = NAMED_CELL * cols + gap * (cols - 1)).fillMaxWidth() else Modifier,
+            verticalArrangement = Arrangement.spacedBy(if (named) 12.dp else 10.dp),
+        ) {
             shown.chunked(cols).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(if (named) 6.dp else 10.dp)) {
-                    row.forEach { q -> ToggleTile(q, t, named, actions, Modifier.weight(1f)) }
-                    repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+                Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    val cell = if (named) Modifier.weight(1f) else Modifier.size(TILE)
+                    row.forEach { q -> ToggleTile(q, t, named, actions, cell) }
+                    repeat(cols - row.size) { Spacer(cell) }
                 }
             }
         }
