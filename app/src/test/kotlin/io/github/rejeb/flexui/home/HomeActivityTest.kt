@@ -105,6 +105,17 @@ class HomeActivityTest {
         assertTrue(graph.setupStore.state.value.setupOffered)
     }
 
+    // Bug: the walkthrough opened from the icon, Flex UI made the home app on its first step: Android shows Home, which
+    // started a second walkthrough; the first stayed open behind it and came back on the next tap on the icon. Opened
+    // like the icon, the walkthrough already open comes back instead.
+    @Test fun homeOpensTheWalkthroughLikeTheAppIcon() {
+        val setup = startedAfterLaunch(FakeAppGraph(setup = SetupMemory())).single { it.component?.className == SettingsActivity::class.java.name }
+        assertEquals(Intent.ACTION_MAIN, setup.action)
+        assertTrue(setup.hasCategory(Intent.CATEGORY_LAUNCHER))
+        val icon = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
+        assertEquals(icon, setup.flags and icon)
+    }
+
     @Test fun homeWithNothingBrokenOpensNothing() {
         assertFalse(startedAfterLaunch(FakeAppGraph()).any { it.component?.className == SettingsActivity::class.java.name })
     }

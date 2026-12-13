@@ -59,7 +59,7 @@ class AndroidSetupNotifier(context: Context) : SetupNotifier {
     override fun clear() = nm.cancel(NOTICE_ID)
 }
 
-/** The notification's intent: Flex UI's settings, opening the fix. */
+/** The notification's intent: Flex UI's settings, opening the fix. And Home's, opening the first walkthrough. */
 object SetupIntents {
     const val EXTRA = "setup"
     const val FIX = "fix"
@@ -67,6 +67,15 @@ object SetupIntents {
     fun fix(context: Context): Intent = Intent(context, SettingsActivity::class.java)
         .putExtra(EXTRA, FIX)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+
+    /**
+     * The first walkthrough, opened as the app icon opens it: a walkthrough already open comes back. Flex UI made the
+     * home app on its first step, Android shows Home, and Home must return to that walkthrough, not start a second.
+     */
+    fun setup(context: Context): Intent = Intent(Intent.ACTION_MAIN)
+        .addCategory(Intent.CATEGORY_LAUNCHER)
+        .setClass(context, SettingsActivity::class.java)
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
 
     fun isFix(intent: Intent?): Boolean = intent?.getStringExtra(EXTRA) == FIX
 }

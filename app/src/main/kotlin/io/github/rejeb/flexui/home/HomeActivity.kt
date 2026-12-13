@@ -41,7 +41,6 @@ import io.github.rejeb.flexui.appGraph
 import io.github.rejeb.flexui.core.home.ScreenLayout
 import io.github.rejeb.flexui.core.home.WindowDp
 import io.github.rejeb.flexui.core.settings.FlexSettings
-import io.github.rejeb.flexui.settings.SettingsActivity
 import io.github.rejeb.flexui.setup.HomeOutcome
 import io.github.rejeb.flexui.setup.SetupIntents
 import io.github.rejeb.flexui.setup.setupChecker
@@ -102,7 +101,7 @@ class HomeActivity : ComponentActivity() {
         lifecycleScope.launch {
             when (appGraph.setupChecker.onHome()) {
                 HomeOutcome.OPEN_FIX -> startActivity(SetupIntents.fix(this@HomeActivity))
-                HomeOutcome.OPEN_SETUP -> startActivity(Intent(this@HomeActivity, SettingsActivity::class.java))
+                HomeOutcome.OPEN_SETUP -> startActivity(SetupIntents.setup(this@HomeActivity))
                 HomeOutcome.NONE -> Unit
             }
         }
